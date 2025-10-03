@@ -45,6 +45,9 @@ mensaje.addEventListener('keyup', function(){
 socket.on('chat', function(data){
     escribiendoMensaje.innerHTML = '';
     output.innerHTML += '<p><strong>' + data.usuario + ': </strong>' + data.mensaje + '</p>';
+    // Reproducir sonido de notificación
+    var audio = new Audio('notification.mp3');
+    audio.play();
 });
 
 socket.on('typing', function(data){
